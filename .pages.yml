@@ -21,6 +21,12 @@ content:
       - { name: domain, label: Domain (don't change unless moving), type: string }
       - { name: description, label: Description for Google, type: text }
       - { name: accent_color, label: Active menu colour (hex), type: string }
+      - name: bunny
+        label: Bunny video library (don't change unless moving videos)
+        type: object
+        fields:
+          - { name: library_id, label: Stream library ID, type: string }
+          - { name: cdn_host, label: CDN hostname (e.g. vz-xxxx.b-cdn.net), type: string }
       - name: nav
         label: Menu (drag to reorder)
         type: object
@@ -84,13 +90,13 @@ content:
               - { name: link, label: Link when clicked (optional), type: string }
               - { name: caption, label: Caption (optional), type: string }
           - name: videos
-            label: Video gallery (Vimeo / YouTube)
+            label: Video gallery (Bunny / Vimeo / YouTube)
             fields:
               - { name: heading, label: Heading (optional), type: string }
               - name: provider
                 label: Provider
                 type: select
-                options: { values: [vimeo, youtube] }
+                options: { values: [bunny, vimeo, youtube] }
               - name: layout
                 label: Style
                 type: select
@@ -106,13 +112,14 @@ content:
                 fields:
                   - { name: id, label: Video number or link, type: string }
                   - { name: title, label: Caption under video (optional), type: string }
+                  - { name: name, label: Title shown on the thumbnail (optional), type: string }
           - name: video
             label: Single video
             fields:
               - name: provider
                 label: Provider
                 type: select
-                options: { values: [vimeo, youtube] }
+                options: { values: [bunny, vimeo, youtube] }
               - { name: id, label: Video number or link, type: string }
               - name: aspect
                 label: Shape

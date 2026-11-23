@@ -22,10 +22,10 @@
   <div class="video-grid">
     {% for v in b.parsed %}
     <div class="video-item">
-      <button class="video-facade" type="button" data-embed="{{ v.embed }}" data-provider="{{ v.provider }}" data-id="{{ v.id }}" data-hash="{{ v.hash }}" data-mode="{{ 'popup' if b.layout == 'popup' else 'inline' }}" aria-label="Play video{% if v.title %}: {{ v.title }}{% endif %}">
+      <button class="video-facade" type="button" data-embed="{{ v.embed }}" data-provider="{{ v.provider }}" data-id="{{ v.id }}" data-hash="{{ v.hash }}" data-mode="{{ 'popup' if b.layout == 'popup' else 'inline' }}" aria-label="Play {{ v.name or v.title or 'video' }}">
         {% if v.thumb %}<img src="{{ v.thumb }}" alt="" loading="lazy">{% endif %}
         <span class="play" aria-hidden="true"><svg viewBox="0 0 314.7 314.7"><circle cx="157.3" cy="157.3" r="150.4"/><polygon points="108,76.1 248.7,157.3 108,238.6"/></svg></span>
-        <span class="video-title"></span>
+        <span class="video-title{% if v.name %} has-title{% endif %}">{{ v.name }}</span>
       </button>
       {% if v.title %}<p class="video-caption">{{ v.title }}</p>{% endif %}
     </div>

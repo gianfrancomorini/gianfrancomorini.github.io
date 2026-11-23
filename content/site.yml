@@ -13,13 +13,13 @@ nav:
   - label: AI series - Silvio Reloaded ✝️
     url: https://www.youtube.com/watch?v=IyKHfHtAgFk&list=PL-JJgng9W8DMTBlHl6DcPYkPZww3Q6RmC
   - label: AI Work
-    url: https://vimeo.com/showcase/10456143
+    url: /ai-work
   - label: Real Estate
-    url: https://vimeo.com/showcase/12423320?share=copy&fl=sm&fe=fe
+    url: /real-estate
   - label: Food
-    url: https://vimeo.com/showcase/8933475?share=copy&fl=sm&fe=fe
+    url: /food
   - label: Social Media & Animation
-    url: https://vimeo.com/showcase/5443205
+    url: /social-media-animation
   - label: Fashion
     url: /fashion
   - label: TV & Narrative

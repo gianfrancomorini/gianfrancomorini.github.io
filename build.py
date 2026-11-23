@@ -35,6 +35,9 @@ def load_yaml(path):
 
 LIVEBOOKS = load_yaml(ROOT / "scripts" / "livebooks-images.yml")
 
+# Bunny Stream video library (set in content/site.yml under "bunny:")
+BUNNY = {"library_id": "", "cdn_host": ""}
+
 
 def img_url(src):
     """Local image if it exists, otherwise the original Livebooks copy."""
@@ -54,6 +57,17 @@ def parse_video(provider, raw):
     """Accepts a bare id ("123456"), id with hash ("123?h=abc") or a full URL."""
     raw = str(raw).strip()
     provider = (provider or "").lower()
+    if "mediadelivery.net" in raw or provider == "bunny":
+        # Bunny Stream: the id is the video GUID (or a full iframe.mediadelivery.net link)
+        lib, vid = BUNNY.get("library_id", ""), raw
+        m = re.search(r"/(?:embed|play)/(\d+)/([0-9a-f-]{36})", raw)
+        if m:
+            lib, vid = m.group(1), m.group(2)
+        cdn = BUNNY.get("cdn_host", "")
+        return {"provider": "bunny", "id": vid, "hash": "",
+                "embed": f"https://iframe.mediadelivery.net/embed/{lib}/{vid}?preload=true&responsive=true",
+                "thumb": f"https://{cdn}/{vid}/thumbnail.jpg" if cdn else "",
+                "page": f"https://iframe.mediadelivery.net/play/{lib}/{vid}"}
     if "youtu" in raw or provider == "youtube":
         provider = "youtube"
         vid = raw
@@ -134,9 +148,11 @@ def prepare_block(b):
             if isinstance(v, dict):
                 pv = parse_video(v.get("provider") or b.get("provider"), v.get("id") or v.get("url"))
                 pv["title"] = v.get("title", "")
+                pv["name"] = v.get("name", "")
             else:
                 pv = parse_video(b.get("provider"), v)
                 pv["title"] = ""
+                pv["name"] = ""
             b["parsed"].append(pv)
     elif t == "video":
         b["parsed"] = parse_video(b.get("provider"), b.get("id") or b.get("url"))
@@ -151,6 +167,7 @@ def prepare_block(b):
 
 def build():
     site = load_yaml(CONTENT / "site.yml")
+    BUNNY.update({k: str(v) for k, v in (site.get("bunny") or {}).items()})
     for n in site.get("nav") or []:
         n["external"] = str(n.get("url", "")).startswith("http")
     for key in ("social_top", "social_bottom"):
