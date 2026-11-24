@@ -37,6 +37,9 @@ LIVEBOOKS = load_yaml(ROOT / "scripts" / "livebooks-images.yml")
 
 # Bunny Stream video library (set in content/site.yml under "bunny:")
 BUNNY = {"library_id": "", "cdn_host": ""}
+# Custom thumbnail file per Bunny video GUID (thumbnails carried over from Vimeo);
+# videos not listed use Bunny's automatic thumbnail.jpg
+BUNNY_THUMBS = load_yaml(CONTENT / "bunny-thumbnails.yml") if (CONTENT / "bunny-thumbnails.yml").exists() else {}
 
 
 def img_url(src):
@@ -66,7 +69,7 @@ def parse_video(provider, raw):
         cdn = BUNNY.get("cdn_host", "")
         return {"provider": "bunny", "id": vid, "hash": "",
                 "embed": f"https://iframe.mediadelivery.net/embed/{lib}/{vid}?preload=true&responsive=true",
-                "thumb": f"https://{cdn}/{vid}/thumbnail.jpg" if cdn else "",
+                "thumb": f"https://{cdn}/{vid}/{BUNNY_THUMBS.get(vid, 'thumbnail.jpg')}" if cdn else "",
                 "page": f"https://iframe.mediadelivery.net/play/{lib}/{vid}"}
     if "youtu" in raw or provider == "youtube":
         provider = "youtube"
