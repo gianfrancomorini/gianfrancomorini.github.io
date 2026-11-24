@@ -8,11 +8,11 @@ blocks:
     columns: 2
     videos:
       - id: "64a1c957-ef73-4678-9a16-e18167a2efdd"
-        name: "Love Island_v3_061524"
+        name: "Love Island"
       - id: "7cd9fb2a-49ff-451a-9e33-53c853182ec4"
         name: "LMAOF - 4 - Miami"
       - id: "a0da8cdd-8e1a-418f-951b-a37adc252586"
-        name: "DaliCali.png"
+        name: "DaliCali"
       - id: "c17cdea3-93e7-4b89-b603-532a935bb94c"
         name: "Heresies - Trailer"
       - id: "488b4c77-e816-4316-b700-19c768e501be"
