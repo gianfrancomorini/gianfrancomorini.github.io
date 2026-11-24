@@ -3,19 +3,31 @@ slug: fashion
 description: Fashion
 blocks:
   - type: videos
-    provider: vimeo
+    provider: bunny
     layout: popup        # thumbnails that open the video in a lightbox
     columns: 4
     videos:
-      - id: "1142516861"
-      - id: "1142516999"
-      - id: "1142516930"
-      - id: "1142512484"
-      - id: "1142512583"
-      - id: "1142504654"
-      - id: "1132856623"
-      - id: "1132856640"
-      - id: "225129136"
-      - id: "344227627"
-      - id: "367487657"
-      - id: "482193831"
+      - id: "d897b8d4-1fd5-48cd-909d-cd09f8e85659"
+        name: "American Eagle - Summer24 - DUAL 30"
+      - id: "ce36a6a9-098a-4e73-93b3-0450539e79b2"
+        name: "American Eagle - Summer24 WOMEN 15"
+      - id: "d7d93a98-86b0-4b9f-a6dd-bee72f04e858"
+        name: "American Eagle Summer 24_MEN_15_1920x1080_032724"
+      - id: "824cee93-9284-497a-8472-e20175d4a1b5"
+        name: "American Eagle - Spring24 MEN 15"
+      - id: "97f45152-9bad-4dac-890d-5933d226a14c"
+        name: "American Eagle - Spring24 WOMEN 15"
+      - id: "e037669a-51b4-4fe8-b9ac-1c075d3027ed"
+        name: "American Eagle - Spring24 DUAL 30"
+      - id: "d637e7af-a418-42a9-9be9-1d1e067345b2"
+        name: "Warners FA25 15 B"
+      - id: "f09f9018-fb53-4b3b-90f8-5103e0691e92"
+        name: "Warners FA25 15 A"
+      - id: "301b605e-7ca1-434e-a77c-52d6508fa5e6"
+        name: "DKNY"
+      - id: "dbd0e0da-1788-495a-8f58-f9594f5a47c8"
+        name: "BVLGARI - Milano"
+      - id: "c3d03c1f-219a-45d3-880c-a3fc4ff8afb8"
+        name: "NYFW - 30"
+      - id: "d41d01ef-eca7-4e0c-a0b1-a97676f996ac"
+        name: "Supreme x Christie's"

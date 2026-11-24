@@ -5,6 +5,9 @@ email: gianfrancomorini@gmail.com
 domain: www.gianfrancomorini.com
 description: Gian Franco Morini — filmmaker, editor and creative/visual content producer.
 accent_color: "#e35638"
+bunny:
+  library_id: "818193"
+  cdn_host: vz-32d7cb25-1e6.b-cdn.net
 nav:
   - label: Podcast
     url: /podcast

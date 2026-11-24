@@ -13,7 +13,7 @@ blocks:
 
       *Past performance is not indicative of future results.
   - type: video
-    provider: vimeo
-    id: "936478457?h=84525bb9f9"
+    provider: bunny
+    id: "940901c1-0315-48be-a66d-a71b49d92de9"
     aspect: "9:16"
     max_width: 360
