@@ -17,6 +17,8 @@ nav:
     url: https://www.youtube.com/watch?v=IyKHfHtAgFk&list=PL-JJgng9W8DMTBlHl6DcPYkPZww3Q6RmC
   - label: AI Work
     url: /ai-work
+  - label: Jack Durden
+    url: /jack-durden
   - label: Real Estate
     url: /real-estate
   - label: Food
@@ -27,8 +29,6 @@ nav:
     url: /fashion
   - label: TV & Narrative
     url: /tv-narrative
-  - label: Jack Durden
-    url: /jack-durden
   - label: Commercial
     url: /commercial
   - label: Doc & Branded Content
