@@ -1,0 +1,24 @@
+title: "Jack Durden"
+slug: jack-durden
+description: "Jack Durden — the video series for jackdurden.com, a film analysis of David Fincher's Fight Club"
+blocks:
+  - type: text
+    body: |
+      The video series behind [jackdurden.com](https://www.jackdurden.com/), a film analysis of David Fincher's *Fight Club* (1999). Its argument: Marla, Bob, Raymond, Project Mayhem and Chloe all exist only inside the narrator's head, and Tyler Durden is Jack. Each episode takes on one Rule and lays out the evidence from the film.
+
+      Videos developed together with the author of jackdurden.com.
+  - type: videos
+    provider: bunny
+    layout: grid
+    columns: 1
+    videos:
+      - id: "488f559c-b620-4856-b23e-a2d480965e98"
+        name: "Rule #1 – Marla"
+      - id: "8d972203-0f56-4513-b788-934c66a677c4"
+        name: "Rule #2 – Bob"
+      - id: "0405c395-2e73-4c31-a949-b5c57f1db8d1"
+        name: "Rule #3 – Raymond"
+      - id: "5af33b4f-518e-4f63-a26d-129b8a9a4994"
+        name: "Rule #4 – Project Mayhem"
+      - id: "758fb1b8-37d7-481b-a58f-9ed2971f224f"
+        name: "Rule #5 – Chloe"
