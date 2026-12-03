@@ -81,7 +81,7 @@
 
 {%- elif t == "contact" %}
 <section class="block block-contact">
-  <p><a href="tel:{{ site.phone|replace(' ','')|replace('(','')|replace(')','') }}">{{ site.phone }}</a></p>
+  {% if site.phone %}<p><a href="tel:{{ site.phone|replace(' ','')|replace('(','')|replace(')','') }}">{{ site.phone }}</a></p>{% endif %}
   <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 </section>
 

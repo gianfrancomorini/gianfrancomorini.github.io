@@ -49,8 +49,8 @@
       </ul>{% endif %}
 
       <div class="sidebar-contact">
-        p: <a href="tel:{{ site.phone|replace(' ','')|replace('(','')|replace(')','') }}">{{ site.phone }}</a><br>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% if site.phone %}p: <a href="tel:{{ site.phone|replace(' ','')|replace('(','')|replace(')','') }}">{{ site.phone }}</a><br>
+        {% endif %}        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </div>
     </div>
   </header>
@@ -62,7 +62,7 @@
 </div>
 
 <footer class="mobile-footer">
-  p: <a href="tel:{{ site.phone|replace(' ','')|replace('(','')|replace(')','') }}">{{ site.phone }}</a> &nbsp; <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+  {% if site.phone %}p: <a href="tel:{{ site.phone|replace(' ','')|replace('(','')|replace(')','') }}">{{ site.phone }}</a> &nbsp; {% endif %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>
 </footer>
 
 <a href="#" class="to-top" aria-label="Back to top">↑</a>
