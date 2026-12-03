@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{{ p.title }}</title>
+<meta name="description" content="{{ p.description }}">
+<meta property="og:title" content="{{ p.hero.headline }}">
+<meta property="og:description" content="{{ p.hero.subhead }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://{{ site.domain }}/{{ p.slug }}">
+{% if p.work.videos and p.work.videos[0].parsed.thumb %}<meta property="og:image" content="{{ p.work.videos[0].parsed.thumb }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://{{ site.bunny.cdn_host }}">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--accent:{{ site.accent_color or '#e35638' }};--ink:#333;--heading:#1d1d1d;--text:#5f5f5f;--muted:#878787;--line:#e8e8e8;--soft:#f7f6f4;
+  --font:"Libre Franklin","Franklin Gothic Book","Franklin Gothic",Arial,Verdana,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--font);font-weight:300;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:22px;padding-right:22px}
+section{padding-top:44px;padding-bottom:44px;border-top:1px solid var(--line)}
+h2{margin:0 0 22px;color:var(--heading);font-weight:300;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+
+/* top */
+.top{padding-top:18px}
+.name{color:var(--ink);font-size:15px;font-weight:400;letter-spacing:.3px;text-decoration:none}
+
+/* hero */
+.hero{border:0;padding-top:46px;padding-bottom:48px}
+.hero h1{margin:0 0 18px;color:var(--heading);font-weight:300;font-size:clamp(34px,9vw,58px);line-height:1.08;letter-spacing:-.8px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.sub{margin:0 0 30px;font-size:18px;max-width:34em}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-family:inherit;font-weight:500;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#c9442a;border-color:#c9442a}
+.or{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.or a{color:var(--ink);text-underline-offset:3px}
+.langs{margin:22px 0 0;font-size:13px;letter-spacing:1.5px;color:var(--muted)}
+
+/* videos */
+.vids{display:grid;gap:26px}
+.vid{margin:0}
+.facade{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.facade iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facade .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid #fff}
+.facade .play::after{content:"";position:absolute;left:22px;top:16px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.facade.playing .play{display:none}
+.vid figcaption{margin-top:10px;font-size:15px;color:var(--ink);font-weight:400}
+.vid figcaption span{color:var(--muted);font-weight:300}
+/* testimonials: swipeable row on phones */
+.quotes .vids{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 6px;scrollbar-width:none;scroll-padding-left:22px}
+.quotes .vids::-webkit-scrollbar{display:none}
+.quotes .vid{flex:0 0 78%;scroll-snap-align:start}
+.quotes .facade .play{width:46px;height:46px;margin:-23px 0 0 -23px}
+.quotes .facade .play::after{left:17px;top:12px;border-width:10px 0 10px 15px}
+
+/* what you get */
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative;padding:0 0 16px 30px;color:var(--ink)}
+.list li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+
+/* packages */
+.cards{display:grid;gap:14px}
+.card{padding:24px 22px;background:var(--soft);border:1px solid var(--line)}
+.card h3{margin:0 0 8px;color:var(--heading);font-weight:400;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+.price{margin:0;color:var(--heading);font-weight:300;font-size:38px;line-height:1.1;letter-spacing:-.5px}
+.price span{font-size:16px;color:var(--muted);letter-spacing:0}
+.card p.detail{margin:10px 0 0;color:var(--ink)}
+.note{margin:24px 0 0;color:var(--ink);font-size:17px}
+.note a{color:var(--accent);font-weight:400;text-underline-offset:3px}
+
+/* final */
+.final{text-align:center;padding-top:56px;padding-bottom:60px}
+.final h2{margin:0 0 28px;font-size:clamp(26px,6.5vw,40px);letter-spacing:-.4px;text-transform:none;line-height:1.15}
+.pair{display:grid;gap:12px;max-width:520px;margin:0 auto}
+.also{margin:0 auto;padding-bottom:28px;text-align:center;font-size:14px;color:var(--muted)}
+footer{padding-top:30px;padding-bottom:110px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.9;color:var(--muted)}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{color:var(--accent)}
+
+/* sticky bar on phones */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .btn{min-height:46px;font-size:13px}
+
+@media (min-width:720px){
+  body{font-size:18px}
+  .wrap{padding-left:40px;padding-right:40px}
+  section{padding-top:64px;padding-bottom:64px}
+  .hero{padding-top:80px;padding-bottom:72px}
+  .quotes .vids{display:grid;overflow:visible;margin:0;padding:0}
+  .quotes .vid{width:auto}
+  .hero .btn{display:inline-flex}
+  .vids{grid-template-columns:repeat(3,1fr);gap:24px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:20px}
+  .pair{grid-template-columns:1fr 1fr}
+  .bar{display:none}
+  footer{padding-bottom:40px}
+  .quotes .vids{display:grid}
+}
+</style>
+</head>
+<body>
+{% set sms = "sms:" ~ p.phone ~ "?&body=" ~ (p.text_message|urlencode) %}
+{% set mail = "mailto:" ~ p.email ~ "?subject=" ~ (p.email_subject|urlencode) %}
+
+<header class="top wrap"><span class="name">{{ site.title }}</span></header>
+
+<main>
+  <section class="hero wrap">
+    <h1>{{ p.hero.headline|replace("— and you.", "— <em>and you.</em>")|safe }}</h1>
+    <p class="sub">{{ p.hero.subhead }}</p>
+    <a class="btn btn-primary js-sms" href="{{ sms }}" data-mail="{{ mail }}">{{ p.hero.button }}</a>
+    <p class="or">Text <a href="{{ sms }}">{{ phone_display }}</a> or email <a href="{{ mail }}">{{ p.email }}</a></p>
+    <p class="langs">{{ p.hero.languages }}</p>
+  </section>
+
+  <section class="wrap" id="work">
+    <h2>{{ p.work.heading }}</h2>
+    <div class="vids">
+      {% for v in p.work.videos %}
+      <figure class="vid">
+        <button class="facade" data-embed="{{ v.parsed.embed }}" aria-label="Play: {{ v.title }}, {{ v.place }}">
+          {% if v.parsed.thumb %}<img src="{{ v.parsed.thumb }}" alt="" width="640" height="360" {% if not loop.first %}loading="lazy"{% endif %}>{% endif %}
+          <span class="play"></span>
+        </button>
+        <figcaption>{{ v.title }} <span>· {{ v.place }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wrap quotes">
+    <h2>{{ p.testimonials.heading }}</h2>
+    <div class="vids">
+      {% for v in p.testimonials.videos %}
+      <figure class="vid">
+        <button class="facade" data-embed="{{ v.parsed.embed }}" aria-label="Play testimonial: {{ v.title }}">
+          {% if v.parsed.thumb %}<img src="{{ v.parsed.thumb }}" alt="" width="640" height="360" loading="lazy">{% endif %}
+          <span class="play"></span>
+        </button>
+        <figcaption>{{ v.title }} <span>· {{ v.place }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{{ p.what_you_get.heading }}</h2>
+    <ul class="list">
+      {% for i in p.what_you_get["items"] %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="wrap" id="packages">
+    <h2>{{ p.packages.heading }}</h2>
+    <div class="cards">
+      {% for c in p.packages["items"] %}
+      <div class="card">
+        <h3>{{ c.name }}</h3>
+        <p class="price">{{ c.price }}<span>{{ c.per }}</span></p>
+        <p class="detail">{{ c.detail }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="note">{{ p.packages.note|replace("Try one video for $250.", '<a class="js-sms" href="' ~ sms ~ '" data-mail="' ~ mail ~ '">Try one video for $250.</a>')|safe }}</p>
+  </section>
+
+  <section class="final wrap" id="contact">
+    <h2>{{ p.final.heading }}</h2>
+    <div class="pair">
+      <a class="btn btn-primary" href="{{ sms }}">Text me</a>
+      <a class="btn" href="{{ mail }}">Email me</a>
+    </div>
+  </section>
+</main>
+
+{% if p.also %}<p class="also wrap">{{ p.also }}</p>{% endif %}
+
+<footer class="wrap">
+  {{ p.footer }}<br>
+  <a href="/">gianfrancomorini.com</a>
+</footer>
+
+<nav class="bar" aria-label="Contact">
+  <a class="btn btn-primary" href="{{ sms }}">Text me</a>
+  <a class="btn" href="{{ mail }}">Email me</a>
+</nav>
+
+<script>
+(function(){
+  // tap a thumbnail → load the Bunny player in place
+  document.querySelectorAll('.facade').forEach(function(el){
+    el.addEventListener('click',function(){
+      if(el.classList.contains('playing'))return;
+      var f=document.createElement('iframe');
+      f.src=el.dataset.embed.replace('preload=true','autoplay=true&preload=true');
+      f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.allowFullscreen=true;f.title='Video player';
+      el.classList.add('playing');el.appendChild(f);
+    });
+  });
+  // on computers (no touch), the "Book" buttons open email instead of SMS
+  if(!('ontouchstart' in window)&&!navigator.maxTouchPoints){
+    document.querySelectorAll('.js-sms').forEach(function(a){a.href=a.dataset.mail;});
+  }
+  // sticky Text/Email bar appears on phones once the hero is scrolled past
+  var bar=document.querySelector('.bar'),hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){bar.classList.toggle('show',!e[0].isIntersecting);}).observe(hero);
+  }
+})();
+</script>
+</body>
+</html>

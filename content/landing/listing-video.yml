@@ -1,0 +1,78 @@
+# Standalone sales page for LA real estate agents → www.gianfrancomorini.com/listing-video
+# Not in the menu, not in the sitemap, and marked "noindex" so it stays off Google.
+# Link to it directly from outreach messages. Edit the text below; it republishes on save.
+
+slug: listing-video
+title: "Listing videos for LA agents — Gian Franco Morini"
+description: "Listing videos that sell the home — and you. Shot and edited in LA, vertical cuts included, 48-hour turnaround available."
+
+phone: "+16465097207"
+email: gianfrancomorini@gmail.com
+text_message: "Hi Gian, I'd like to book a $250 trial listing video."
+email_subject: "$250 trial listing video"
+
+hero:
+  headline: "Listing videos that sell the home — and you."
+  subhead: "I shoot and edit listing videos for LA agents. Vertical cuts for social included. 48-hour turnaround available."
+  button: "Book a $250 trial video"
+  languages: "English · Español · Italiano"
+
+# Bunny video IDs (same library as /real-estate)
+work:
+  heading: "Work"
+  videos:
+    - id: "ef744f03-faa4-47e4-b594-fc1e3bb7d899"
+      title: "Kitchen remodel"
+      place: "Loma Ave"
+    - id: "c42ad52f-fd89-41e6-9144-145375e33582"
+      title: "New construction"
+      place: "Altadena"
+    - id: "63d94fd1-2711-44f2-a963-93c243cd405e"
+      title: "Home tour"
+      place: "Valencia"
+
+testimonials:
+  heading: "What clients say"
+  videos:
+    - id: "feeb6724-0edb-40fc-904d-7c28e910c698"
+      title: "Concierge Remodeling"
+      place: "Rancho Palos Verdes"
+    - id: "da0f7975-770e-485f-a45d-b39dc8a81821"
+      title: "Exodus Construction"
+      place: "Thousand Oaks"
+    - id: "7e49dacc-a034-4a05-a363-2c12b3a4570d"
+      title: "Palm Construction"
+      place: "Perris · en español"
+
+what_you_get:
+  heading: "What you get"
+  items:
+    - "Shot and edited by me, a filmmaker with 15 years in brand work (Supreme, Patrón, PVH, USAA)"
+    - "Horizontal video for MLS/YouTube + vertical cuts for Reels and TikTok"
+    - "I shoot on location, or edit your own footage"
+    - "Add-ons: drone footage, listing photos (quoted per property)"
+    - "Branded graphics: \"Just Listed\" / \"Just Sold\" animations, intros and end cards in your branding"
+
+packages:
+  heading: "Packages"
+  items:
+    - name: "Listing Starter"
+      price: "$600"
+      per: "/month"
+      detail: "2 videos + vertical cuts"
+    - name: "Agent Brand"
+      price: "$1,100"
+      per: "/month"
+      detail: "4 videos + vertical cuts"
+    - name: "Team"
+      price: "$2,000"
+      per: "/month"
+      detail: "8 videos, 48-hour turnaround"
+  note: "Not sure yet? Try one video for $250."
+
+final:
+  heading: "Have a listing coming up? Let's film it."
+
+also: "Also available for agents: simple personal websites and branded social content. Ask me."
+
+footer: "Gian Franco Morini · Plethora LLC · Los Angeles"

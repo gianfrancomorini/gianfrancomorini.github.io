@@ -205,6 +205,24 @@ def build():
                                    logo=img_url("/assets/img/logo_GFM.png")), encoding="utf-8")
         print("  built", page["url"])
 
+    # Standalone landing pages (content/landing/*.yml): own template, not in the
+    # menu or sitemap, and marked noindex — for linking directly from outreach.
+    landing_tpl = env.get_template("landing.html")
+    for lp in sorted((CONTENT / "landing").glob("*.yml")) if (CONTENT / "landing").exists() else []:
+        data = load_yaml(lp)
+        if data.get("draft"):
+            continue
+        for sec in ("work", "testimonials"):
+            for v in (data.get(sec) or {}).get("videos") or []:
+                v["parsed"] = parse_video("bunny", v.get("id"))
+        digits = re.sub(r"\D", "", str(data.get("phone", "")))
+        phone_display = (f"+1 {digits[1:4]} {digits[4:7]} {digits[7:]}"
+                         if len(digits) == 11 and digits.startswith("1") else data.get("phone", ""))
+        dest = OUT / data["slug"].strip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(landing_tpl.render(site=site, p=data, phone_display=phone_display), encoding="utf-8")
+        print("  built landing", "/" + data["slug"].strip("/"))
+
     # 404 page
     notfound = {"title": "Page not found", "url": "/404", "description": "",
                 "blocks": [prepare_block({"type": "text", "heading": "Page not found",
