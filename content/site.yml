@@ -42,7 +42,7 @@ nav:
   - label: Bananarama
     url: https://open.spotify.com/album/7qKKJfuUw9AvSptEFdHjC9?si=39d3a0c776d04fc8
   - label: Fake Rare Gesaffelstein
-    url: https://fakeraregesaffelstein.framer.ai/
+    url: /fake-rare-gesaffelstein
   - label: Books
     url: /books
   - label: Thoughts

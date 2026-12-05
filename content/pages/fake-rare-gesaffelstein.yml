@@ -1,0 +1,319 @@
+# Fake, Rare, Gesaffelstein — an AI "Aixtape" of 10 variations.
+# Everything on this page lives in the one Custom HTML section below.
+# Track names, art and mp3 links are in the TRACKS list inside the script.
+title: "Fake, Rare, Gesaffelstein"
+slug: fake-rare-gesaffelstein
+description: "Fake, Rare, Gesaffelstein — an Aixtape of ten AI-made variations. Press play."
+blocks:
+- type: embed
+  html: |
+    <!-- ═══════════════ FAKE, RARE, GESAFFELSTEIN — AIXTAPE ═══════════════
+         One player for the whole tape. Nothing downloads until you press play.
+         TO RENAME A TRACK: change its "t" in the TRACKS list in the script below.
+         TO ADD A TRACK: copy a line in TRACKS and swap the title, art and mp3 links. -->
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+    <div id="frg">
+      <div class="frg-bg" aria-hidden="true"></div>
+
+      <header class="frg-head">
+        <p class="frg-kicker">Aixtape · 10 tracks</p>
+        <h2 class="frg-title">Fake, Rare,<br>Gesaffelstein</h2>
+      </header>
+
+      <div class="frg-deck">
+        <div class="frg-cover">
+          <img class="frg-art" alt="" width="1024" height="1024" decoding="async">
+          <canvas class="frg-viz" aria-hidden="true"></canvas>
+          <button class="frg-bigplay" aria-label="Play">
+            <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4v16l13-8z"/></svg>
+            <svg viewBox="0 0 24 24" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+        </div>
+
+        <div class="frg-panel">
+          <p class="frg-now-label">Now playing</p>
+          <p class="frg-now"><span class="frg-num">01</span> <span class="frg-ttl">—</span></p>
+
+          <div class="frg-seek">
+            <input type="range" class="frg-bar" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <div class="frg-times"><span class="frg-cur">0:00</span><span class="frg-dur">–:––</span></div>
+          </div>
+
+          <div class="frg-ctrls">
+            <button class="frg-shuf" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 3h5v5l-1.8-1.8-4.3 4.3-1.4-1.4 4.3-4.3zM3 5.4 4.4 4l15.8 15.8L21 18v3h-5l1.8-1.8z"/><path d="M3 18.6 8.6 13l1.4 1.4L4.4 20z"/></svg></button>
+            <button class="frg-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button class="frg-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4v16l13-8z"/></svg>
+              <svg viewBox="0 0 24 24" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <button class="frg-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <button class="frg-rep" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7h10V4l4 4-4 4V9H9v3H7zM17 17H7v3l-4-4 4-4v3h8v-3h2z"/></svg><b>1</b></button>
+          </div>
+
+          <label class="frg-vol"><span aria-hidden="true">VOL</span><input type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></label>
+        </div>
+      </div>
+
+      <ol class="frg-list" aria-label="Tracklist"></ol>
+
+      <div class="frg-about">
+        <h3>What's an Aixtape?</h3>
+        <p>Take one track you love and let AI pull it apart and rebuild it, over and over. Each variation keeps the bones of the original and mutates the rest. These ten are melodies that never existed, dragged out of the clay of inexistence.</p>
+        <p class="frg-fine">Unofficial AI-made variations by Gian Franco Morini. Not affiliated with or endorsed by Gesaffelstein. <span class="frg-keys">Keys: space play/pause · ← → seek · N next · P previous</span></p>
+      </div>
+
+      <audio class="frg-audio" preload="none" crossorigin="anonymous"></audio>
+    </div>
+
+    <style>
+    #frg{--ink:#e9e6df;--dim:#8c8880;--line:rgba(233,230,223,.14);--hot:#e35638;position:relative;overflow:hidden;background:#070707;color:var(--ink);padding:clamp(22px,4vw,48px);font-family:'Libre Franklin',system-ui,sans-serif;isolation:isolate}
+    #frg *{box-sizing:border-box}
+    #frg button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+    #frg svg{width:100%;height:100%;fill:currentColor;display:block}
+    #frg .frg-bg{position:absolute;inset:-20%;z-index:-1;background-size:cover;background-position:center;filter:blur(70px) saturate(1.3);opacity:.32;transition:background-image .6s}
+    #frg .frg-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent,#070707 72%)}
+    #frg .frg-head{margin-bottom:clamp(18px,3vw,32px)}
+    #frg .frg-kicker{margin:0 0 10px;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--dim)}
+    #frg .frg-title{margin:0;font-family:'Michroma',sans-serif;font-weight:400;font-size:clamp(26px,5.2vw,58px);line-height:1.08;letter-spacing:.06em;text-transform:uppercase}
+
+    #frg .frg-deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+    #frg .frg-cover{position:relative;aspect-ratio:1;background:#111;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    #frg .frg-art{width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform 8s linear}
+    #frg.is-playing .frg-art{transform:scale(1.06)}
+    #frg .frg-viz{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none;mix-blend-mode:screen}
+    #frg .frg-bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);transition:background .3s,opacity .3s}
+    #frg .frg-bigplay svg{width:clamp(54px,9vw,84px);height:auto;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+    #frg.is-playing .frg-bigplay{opacity:0;background:transparent}
+    #frg.is-playing .frg-cover:hover .frg-bigplay{opacity:1}
+    #frg .i-pause{display:none!important}
+    #frg.is-playing .i-pause{display:block!important}
+    #frg.is-playing .i-play{display:none!important}
+
+    #frg .frg-now-label{margin:0;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--dim)}
+    #frg .frg-now{margin:8px 0 26px;font-family:'Michroma',sans-serif;font-size:clamp(17px,2.2vw,24px);line-height:1.35;letter-spacing:.04em}
+    #frg .frg-num{color:var(--hot)}
+    #frg .frg-bar,#frg .frg-vol input{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;margin:0}
+    #frg .frg-bar::-webkit-slider-runnable-track,#frg .frg-vol input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+    #frg .frg-bar::-moz-range-track,#frg .frg-vol input::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+    #frg .frg-bar::-webkit-slider-thumb,#frg .frg-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--ink);margin-top:-5px}
+    #frg .frg-bar::-moz-range-thumb,#frg .frg-vol input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--ink)}
+    #frg .frg-times{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:4px}
+    #frg .frg-ctrls{display:flex;align-items:center;justify-content:space-between;max-width:340px;margin:22px 0 26px}
+    #frg .frg-ctrls button{width:26px;height:26px;opacity:.85;position:relative;transition:opacity .2s,color .2s}
+    #frg .frg-ctrls button:hover{opacity:1}
+    #frg .frg-ctrls .frg-play{width:62px;height:62px;border-radius:50%;background:var(--ink);color:#070707;padding:19px;opacity:1}
+    #frg .frg-shuf,#frg .frg-rep{opacity:.4!important}
+    #frg [aria-pressed="true"]{opacity:1!important;color:var(--hot)}
+    #frg .frg-rep b{position:absolute;right:-5px;top:-6px;font-size:9px;display:none}
+    #frg .frg-rep.one b{display:block}
+    #frg .frg-vol{display:flex;align-items:center;gap:12px;max-width:220px;font-size:10px;letter-spacing:.3em;color:var(--dim)}
+
+    #frg .frg-list{list-style:none;margin:clamp(28px,5vw,56px) 0 0;padding:0;border-top:1px solid var(--line);columns:2;column-gap:clamp(20px,4vw,48px)}
+    #frg .frg-list li{break-inside:avoid}
+    #frg .frg-row{display:grid;grid-template-columns:26px 44px 1fr auto;align-items:center;gap:14px;width:100%;padding:10px 6px;border-bottom:1px solid var(--line)!important;text-align:left;transition:background .2s}
+    #frg .frg-row:hover{background:rgba(255,255,255,.05)}
+    #frg .frg-row .n{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+    #frg .frg-row img{width:44px;height:44px;object-fit:cover;background:#151515}
+    #frg .frg-row .t{font-size:14px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #frg .frg-row .d{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+    #frg .frg-row.on .t,#frg .frg-row.on .n{color:var(--hot)}
+    #frg .eq{display:none;gap:2px;align-items:flex-end;height:12px}
+    #frg .eq i{width:3px;background:var(--hot);animation:frgeq .9s ease-in-out infinite}
+    #frg .eq i:nth-child(2){animation-delay:-.3s}#frg .eq i:nth-child(3){animation-delay:-.6s}
+    #frg.is-playing .frg-row.on .eq{display:flex}
+    #frg.is-playing .frg-row.on .num{display:none}
+    @keyframes frgeq{0%,100%{height:3px}50%{height:12px}}
+
+    #frg .frg-about{margin-top:clamp(28px,5vw,56px);max-width:62ch}
+    #frg .frg-about h3{font-family:'Michroma',sans-serif;font-weight:400;font-size:13px;letter-spacing:.25em;text-transform:uppercase;margin:0 0 12px}
+    #frg .frg-about p{margin:0 0 12px;color:#bdb9b0;line-height:1.65;font-size:15px}
+    #frg .frg-fine{font-size:12px!important;color:var(--dim)!important}
+    #frg .frg-keys{display:block;margin-top:6px}
+    @media (max-width:767px){
+      #frg{margin:0 -14px}
+      #frg .frg-deck{grid-template-columns:1fr}
+      #frg .frg-ctrls{max-width:none}
+      #frg .frg-vol,#frg .frg-keys{display:none}
+      #frg .frg-list{columns:1}
+    }
+    @media (prefers-reduced-motion:reduce){#frg .frg-art{transition:none}#frg.is-playing .frg-art{transform:none}#frg .eq i{animation:none;height:8px}}
+    </style>
+
+    <script>
+    (function(){
+      var F = "https://framerusercontent.com/";
+      // ── THE TAPE ── t = title, a = cover art, s = mp3
+      var TRACKS = [
+        {t:"Clay I",    a:"images/DlSxDMBhZjailj7Udfj96C5Mx4.png",  s:"assets/CZCr4Gch6TTyQhplF2jHNqVcY.mp3"},
+        {t:"Clay II",   a:"images/SM04oXObBfS1rNH3vXnVPyCl8.png",   s:"assets/QoVsUQwk7QryHBB5Q4AmoKQ.mp3"},
+        {t:"Clay III",  a:"images/oBFGPl75rmOXi9L4RuU9zh50dXs.png", s:"assets/3AAZcFAGKYeXcuBRfPqLoWUCsk.mp3"},
+        {t:"Clay IV",   a:"images/CTiUO6Brg27hh6xYiBQ9Wk2MSQ.png",  s:"assets/BaU93Lg1jY9uoYxtfypghJKg9Ik.mp3"},
+        {t:"Clay V",    a:"images/nvp1nxaNnjjc6ra7ybaMT4yGR0.png",  s:"assets/Nni20kRiaaxzvaaUGJrTD9PTH7U.mp3"},
+        {t:"Clay VI",   a:"images/TmMG7KcXKaZtc9sBekyCWa5pfbs.png", s:"assets/X8ZyCchzMpjNGVxB5TCUp34a6k.mp3"},
+        {t:"Clay VII",  a:"images/zci9eSFpy03dilbGelxBVP5chg.png",  s:"assets/9GcgvdSoBVbhXhclOEEspzDOY.mp3"},
+        {t:"Clay VIII", a:"images/dOUusVmxj2IhogcB0jGieLPTkM.png",  s:"assets/yMhJKxn7xUZpt9WOLC7A7o9SCrs.mp3"},
+        {t:"Clay IX",   a:"images/VYoSIgknnQoCg48NfVpekJ9jg.png",   s:"assets/kiNzkFzGGtj77ZEbXbOqczOu94Q.mp3"},
+        {t:"Clay X",    a:"images/ZO2Exi41cBW1hf1pGMrJRVQsOU0.png", s:"assets/ThuAHeoTmmjYHymrfZRzP1lakZk.mp3"}
+      ];
+      var ARTIST = "Fake, Rare, Gesaffelstein";
+
+      var root = document.getElementById("frg"); if (!root) return;
+      var $ = function(s){ return root.querySelector(s); };
+      var au = $(".frg-audio"), list = $(".frg-list"), bar = $(".frg-bar"), vol = $(".frg-vol input");
+      var art = $(".frg-art"), bg = $(".frg-bg"), cv = $(".frg-viz"), cx = cv.getContext("2d");
+      var img = function(p, w){ return F + p + "?scale-down-to=" + w; };
+      var url = function(p){ return /^https?:/.test(p) ? p : F + p; };
+      var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+      var fmt = function(s){ if (!isFinite(s)) return "–:––"; s = Math.floor(s); return Math.floor(s/60) + ":" + pad(s % 60); };
+      var store = {get:function(k){try{return JSON.parse(localStorage.getItem("frg-"+k));}catch(e){return null;}}, set:function(k,v){try{localStorage.setItem("frg-"+k, JSON.stringify(v));}catch(e){}}};
+      var durs = store.get("durs") || {};
+      var i = 0, shuffle = false, repeat = 0, seeking = false, corsOK = null;
+
+      // tracklist
+      TRACKS.forEach(function(tr, k){
+        var li = document.createElement("li");
+        li.innerHTML = '<button class="frg-row"><span class="n"><span class="num">' + pad(k+1) + '</span><span class="eq"><i></i><i></i><i></i></span></span>' +
+          '<img loading="lazy" decoding="async" alt="" width="44" height="44" src="' + img(tr.a, 128) + '">' +
+          '<span class="t"></span><span class="d">' + fmt(durs[k]) + '</span></button>';
+        li.querySelector(".t").textContent = tr.t;
+        li.firstChild.addEventListener("click", function(){ if (k === i && au.src) toggle(); else load(k, true); });
+        list.appendChild(li);
+      });
+      var rows = list.querySelectorAll(".frg-row");
+
+      function setP(el, f){ el.style.setProperty("--p", (f * 100) + "%"); }
+
+      function load(k, play){
+        i = (k + TRACKS.length) % TRACKS.length;
+        var tr = TRACKS[i];
+        art.style.opacity = .3;
+        art.onload = function(){ art.style.opacity = 1; };
+        art.src = img(tr.a, 1024);
+        bg.style.backgroundImage = "url(" + img(tr.a, 256) + ")";
+        $(".frg-num").textContent = pad(i+1);
+        $(".frg-ttl").textContent = tr.t;
+        rows.forEach(function(r, n){ r.classList.toggle("on", n === i); });
+        if (play) {
+          au.src = url(tr.s);
+          au.play().catch(function(){});
+          if (history.replaceState) history.replaceState(null, "", "#" + (i+1));
+        } else { au.removeAttribute("src"); }
+        $(".frg-cur").textContent = "0:00"; $(".frg-dur").textContent = fmt(durs[i]);
+        bar.value = 0; setP(bar, 0);
+        if ("mediaSession" in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: tr.t, artist: ARTIST, album: "Aixtape",
+            artwork: [{src: img(tr.a, 512), sizes: "512x512", type: "image/png"}] });
+        }
+        // warm the next cover so it appears instantly
+        (new Image()).src = img(TRACKS[(i+1) % TRACKS.length].a, 1024);
+      }
+      function toggle(){ if (!au.src) return load(i, true); au.paused ? au.play().catch(function(){}) : au.pause(); }
+      function nextIdx(){ if (shuffle && TRACKS.length > 1) { var n; do { n = Math.floor(Math.random()*TRACKS.length); } while (n === i); return n; } return i + 1; }
+      function next(){ load(nextIdx(), true); }
+      function prev(){ if (au.currentTime > 3) { au.currentTime = 0; return; } load(i - 1, true); }
+
+      au.addEventListener("play", function(){ root.classList.add("is-playing"); setupViz(); });
+      au.addEventListener("pause", function(){ root.classList.remove("is-playing"); });
+      au.addEventListener("playing", function(){ if (corsOK === null && au.crossOrigin) corsOK = true; connect(); });
+      au.addEventListener("loadedmetadata", function(){
+        $(".frg-dur").textContent = fmt(au.duration);
+        if (isFinite(au.duration)) { durs[i] = au.duration; store.set("durs", durs); rows[i].querySelector(".d").textContent = fmt(au.duration); }
+      });
+      au.addEventListener("timeupdate", function(){
+        if (seeking || !au.duration) return;
+        var f = au.currentTime / au.duration;
+        bar.value = Math.round(f * 1000); setP(bar, f);
+        $(".frg-cur").textContent = fmt(au.currentTime);
+      });
+      au.addEventListener("ended", function(){
+        if (repeat === 2) { au.currentTime = 0; au.play(); return; }
+        if (!shuffle && repeat === 0 && i === TRACKS.length - 1) { load(0, false); root.classList.remove("is-playing"); return; }
+        next();
+      });
+      // If the music host blocks the visualizer's cross-origin request, fall back to plain playback.
+      au.addEventListener("error", function(){
+        if (au.crossOrigin && corsOK !== true) {
+          corsOK = false; au.removeAttribute("crossorigin");
+          var t = au.currentTime; au.src = url(TRACKS[i].s); au.currentTime = t || 0; au.play().catch(function(){});
+        }
+      });
+
+      bar.addEventListener("input", function(){ seeking = true; setP(bar, bar.value/1000); $(".frg-cur").textContent = fmt(au.duration * bar.value/1000); });
+      bar.addEventListener("change", function(){ if (au.duration) au.currentTime = au.duration * bar.value/1000; seeking = false; });
+      vol.addEventListener("input", function(){ au.volume = +vol.value; setP(vol, +vol.value); store.set("vol", +vol.value); });
+      var v0 = store.get("vol"); if (v0 != null) { vol.value = v0; au.volume = v0; } setP(vol, +vol.value);
+
+      $(".frg-play").addEventListener("click", toggle);
+      $(".frg-bigplay").addEventListener("click", toggle);
+      $(".frg-next").addEventListener("click", next);
+      $(".frg-prev").addEventListener("click", prev);
+      $(".frg-shuf").addEventListener("click", function(){ shuffle = !shuffle; this.setAttribute("aria-pressed", shuffle); });
+      $(".frg-rep").addEventListener("click", function(){
+        repeat = (repeat + 1) % 3; // 0 off · 1 all · 2 one
+        this.setAttribute("aria-pressed", repeat > 0); this.classList.toggle("one", repeat === 2);
+        this.setAttribute("aria-label", ["Repeat off", "Repeat all", "Repeat one"][repeat]);
+      });
+
+      document.addEventListener("keydown", function(e){
+        var tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "input" && e.target.type !== "range" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.code === "Space" && tag !== "button") { e.preventDefault(); toggle(); }
+        else if (e.key === "ArrowRight" && tag !== "input") { au.currentTime = Math.min((au.duration||0), au.currentTime + 5); }
+        else if (e.key === "ArrowLeft" && tag !== "input") { au.currentTime = Math.max(0, au.currentTime - 5); }
+        else if (e.key === "n" || e.key === "N") next();
+        else if (e.key === "p" || e.key === "P") prev();
+      });
+
+      if ("mediaSession" in navigator) {
+        var ms = navigator.mediaSession;
+        try {
+          ms.setActionHandler("play", toggle); ms.setActionHandler("pause", toggle);
+          ms.setActionHandler("nexttrack", next); ms.setActionHandler("previoustrack", prev);
+          ms.setActionHandler("seekto", function(d){ au.currentTime = d.seekTime; });
+        } catch(e){}
+      }
+
+      // ── visualizer: real spectrum on desktop when allowed, a calm imitation otherwise ──
+      var actx, an, data, vizOn = false, realViz = false;
+      // Phones keep plain audio so playback survives the lock screen.
+      var allowReal = window.AudioContext && matchMedia("(pointer:fine)").matches;
+      function setupViz(){
+        if (!vizOn) { vizOn = true; requestAnimationFrame(draw); }
+        if (actx && actx.state === "suspended") actx.resume();
+      }
+      function connect(){
+        if (realViz || !allowReal || corsOK !== true) return;
+        try {
+          actx = actx || new AudioContext();
+          var src = actx.createMediaElementSource(au);
+          an = actx.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = .8;
+          src.connect(an); an.connect(actx.destination);
+          data = new Uint8Array(an.frequencyBinCount); realViz = true;
+        } catch(e){}
+      }
+      var fake = [];
+      function draw(t){
+        var w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+        if (cv.width !== w*dpr) { cv.width = w*dpr; cv.height = h*dpr; }
+        cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,w,h);
+        var N = 48, gap = 2, bw = (w - gap*(N-1)) / N, playing = !au.paused;
+        if (realViz) an.getByteFrequencyData(data);
+        for (var k = 0; k < N; k++) {
+          var v;
+          if (realViz) v = data[Math.floor(k * (data.length * .75) / N)] / 255;
+          else {
+            var target = playing ? (.25 + .55 * Math.abs(Math.sin(t/260 + k*.7) * Math.sin(t/410 + k*1.3))) * (1 - k/N*.5) : 0;
+            fake[k] = (fake[k] || 0) + (target - (fake[k] || 0)) * .12; v = fake[k];
+          }
+          var bh = Math.max(1, v * h);
+          cx.fillStyle = "rgba(233,230,223," + (.25 + v*.6) + ")";
+          cx.fillRect(k*(bw+gap), h - bh, bw, bh);
+        }
+        if (playing || fake.some(function(x){ return x > .01; })) requestAnimationFrame(draw); else { vizOn = false; cx.clearRect(0,0,w,h); }
+      }
+
+      // start on the track in the link (#3 = track 3), otherwise track 1
+      var start = parseInt((location.hash || "").slice(1), 10);
+      load(start >= 1 && start <= TRACKS.length ? start - 1 : 0, false);
+    })();
+    </script>
