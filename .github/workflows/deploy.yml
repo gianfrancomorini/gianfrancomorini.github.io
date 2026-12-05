@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * 1"   # every Monday ~3am LA time: refresh the Slop TV video list
 
 permissions:
   contents: read
@@ -24,6 +26,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml markdown jinja2
+      - name: Refresh Slop TV video list (keeps the saved list if YouTube fails)
+        continue-on-error: true
+        run: pip install yt-dlp && python scripts/slop_tv_ids.py
       - run: python build.py
       - uses: actions/upload-pages-artifact@v3
         with:
