@@ -1,0 +1,480 @@
+# Slop TV — random video from the NoTv YouTube playlist, slot-machine style.
+# Everything lives in the one Custom HTML section below.
+title: Slop TV
+slug: slop-tv
+description: Slop TV — pull the lever, get a random AI video. 100% slop, 0% shame.
+blocks:
+- type: embed
+  html: |
+    <!-- ═══════════════ SLOP TV ═══════════════
+         Random video from the "NoTv" YouTube playlist, slot-machine style.
+         To use a different playlist, change PLAYLIST below. -->
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=VT323&family=Anton&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <div id="slop-tv">
+      <div class="st-sign">
+        <div class="st-bulbs" aria-hidden="true"></div>
+        <h2 class="st-title"><span>SLOP</span><span class="st-tv">TV</span></h2>
+        <p class="st-sub">the algorithm's leftovers · open 24/7 · 100% AI · 0% shame</p>
+        <div class="st-bulbs" aria-hidden="true"></div>
+      </div>
+
+      <div class="st-ticker" aria-hidden="true"><div class="st-ticker-track"></div></div>
+
+      <div class="st-cabinet">
+        <div class="st-tv-set">
+          <div class="st-antenna" aria-hidden="true"><i></i><i></i></div>
+          <div class="st-bezel">
+            <div class="st-screen">
+              <div id="st-player"></div>
+              <canvas class="st-static" width="160" height="90" aria-hidden="true"></canvas>
+              <div class="st-scan" aria-hidden="true"></div>
+              <div class="st-osd"><span class="st-ch">CH --</span><span class="st-rec">● LIVE SLOP</span></div>
+              <div class="st-msg" role="status" aria-live="polite">TUNING…</div>
+            </div>
+            <div class="st-knobs" aria-hidden="true"><i></i><i></i><b>SLOPTRON 3000</b></div>
+          </div>
+        </div>
+
+        <div class="st-machine">
+          <div class="st-reels" aria-label="Slot reels">
+            <div class="st-reel"><div class="st-strip"></div></div>
+            <div class="st-reel"><div class="st-strip"></div></div>
+            <div class="st-reel"><div class="st-strip"></div></div>
+            <div class="st-payline" aria-hidden="true"></div>
+          </div>
+          <button class="st-lever" aria-label="Pull the lever for a new random video"><span class="st-rod"><span class="st-ball"></span></span><span class="st-base"></span></button>
+        </div>
+
+        <div class="st-result">
+          <div class="st-win">INSERT EYEBALLS</div>
+          <div class="st-now"><span class="st-label">NOW SLOPPING:</span> <span class="st-vtitle">loading premium content…</span></div>
+          <div class="st-caption"></div>
+        </div>
+
+        <div class="st-buttons">
+          <button class="st-btn st-spin">🎰 PULL AGAIN</button>
+          <a class="st-btn st-yt" href="https://www.youtube.com/playlist?list=PL-JJgng9W8DOp0KdbOis1gfSk8dhrUWb5" target="_blank" rel="noopener">▶ WATCH ON YOUTUBE</a>
+          <button class="st-btn st-share">🔗 SHARE THIS SLOP</button>
+          <button class="st-btn st-mute" aria-pressed="false">🔊</button>
+        </div>
+
+        <div class="st-stats">
+          <div><b>SLOPS CONSUMED</b><span class="st-count">0</span></div>
+          <div><b>ODDS OF QUALITY</b><span>0.00%</span></div>
+          <div><b>HUMANS INVOLVED</b><span>0</span></div>
+          <div class="st-rot"><b>BRAINROT</b><span class="st-bar"><i></i></span><span class="st-rotpct">0%</span></div>
+        </div>
+      </div>
+
+      <div class="st-popup" hidden role="dialog" aria-label="slop.exe">
+        <div class="st-pop-bar"><span>⚠ slop.exe</span><button class="st-pop-x" aria-label="Close">×</button></div>
+        <div class="st-pop-body"><span class="st-pop-icon">🗿</span><p class="st-pop-text"></p></div>
+        <div class="st-pop-btns"><button class="st-pop-ok">Yes</button><button class="st-pop-ok">Absolutely</button></div>
+      </div>
+      <p class="st-foot">No refunds. No thoughts. Just vibes. · <a href="https://www.youtube.com/playlist?list=PL-JJgng9W8DOp0KdbOis1gfSk8dhrUWb5" target="_blank" rel="noopener">full playlist ↗</a></p>
+    </div>
+
+    <style>
+    #slop-tv{--pink:#ff2bd6;--cyan:#1ff4ff;--lime:#b6ff00;--yellow:#ffe600;--bg:#12002b;
+      position:relative;overflow:hidden;border-radius:18px;padding:22px 22px 18px;color:#fff;
+      background:
+        linear-gradient(transparent 50%,rgba(255,43,214,.22)),
+        repeating-linear-gradient(90deg,rgba(31,244,255,.12) 0 1px,transparent 1px 48px),
+        repeating-linear-gradient(0deg,rgba(31,244,255,.12) 0 1px,transparent 1px 48px),
+        radial-gradient(ellipse at 50% -10%,#5b0b8f 0,var(--bg) 60%);
+      font-family:"VT323",monospace;font-size:20px;line-height:1.15;max-width:900px;margin:0 auto;
+      box-shadow:0 0 0 4px #000,0 0 0 8px var(--pink),0 18px 50px rgba(91,11,143,.45)}
+    #slop-tv *{box-sizing:border-box}
+    #slop-tv button{cursor:pointer;font-family:inherit}
+    #slop-tv a{color:inherit}
+
+    /* sign */
+    #slop-tv .st-sign{text-align:center;background:#000;border:3px solid var(--yellow);border-radius:14px;padding:8px 10px;
+      box-shadow:0 0 18px rgba(255,230,0,.55),inset 0 0 22px rgba(255,43,214,.35)}
+    #slop-tv .st-bulbs{display:flex;justify-content:space-between;padding:0 4px;height:12px}
+    #slop-tv .st-bulbs i{width:10px;height:10px;border-radius:50%;background:#553;animation:st-bulb 1s steps(1) infinite}
+    #slop-tv .st-bulbs i:nth-child(odd){animation-delay:-.5s}
+    @keyframes st-bulb{0%{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}50%{background:#553;box-shadow:none}}
+    #slop-tv .st-title{margin:4px 0 0;font-family:"Bungee Shade","Bungee",Impact,sans-serif;font-weight:400;
+      font-size:clamp(46px,11vw,96px);line-height:1;letter-spacing:2px;color:var(--pink);
+      text-shadow:0 0 12px rgba(255,43,214,.9),4px 4px 0 var(--cyan);animation:st-flicker 4s infinite}
+    #slop-tv .st-tv{color:var(--cyan);margin-left:.18em;text-shadow:0 0 12px rgba(31,244,255,.9),4px 4px 0 var(--pink)}
+    @keyframes st-flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+    #slop-tv .st-sub{margin:2px 0 6px;font-family:"Comic Neue","Comic Sans MS",cursive;font-weight:700;font-size:clamp(13px,2.4vw,17px);color:var(--lime);text-transform:lowercase}
+
+    /* ticker */
+    #slop-tv .st-ticker{margin:14px -22px;background:var(--yellow);color:#000;border-block:3px solid #000;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg)}
+    #slop-tv .st-ticker-track{display:inline-block;padding:4px 0;font-family:"Anton",Impact,sans-serif;font-size:19px;letter-spacing:1px;animation:st-tick 38s linear infinite}
+    @keyframes st-tick{to{transform:translateX(-50%)}}
+
+    /* tv */
+    #slop-tv .st-tv-set{position:relative;margin:44px auto 0;max-width:720px}
+    #slop-tv .st-antenna{position:absolute;left:50%;top:-30px;width:0;height:30px}
+    #slop-tv .st-antenna i{position:absolute;bottom:0;width:3px;height:44px;background:#bbb;transform-origin:bottom}
+    #slop-tv .st-antenna i:first-child{transform:rotate(-32deg)}#slop-tv .st-antenna i:last-child{transform:rotate(32deg)}
+    #slop-tv .st-antenna i::after{content:"";position:absolute;top:-6px;left:-3px;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+    #slop-tv .st-bezel{position:relative;z-index:1;background:linear-gradient(145deg,#6b4a2c,#3c2614);border-radius:22px;padding:16px 16px 12px;
+      box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 10px 0 #24160b,0 14px 30px rgba(0,0,0,.6)}
+    #slop-tv .st-screen{position:relative;aspect-ratio:16/9;border-radius:26px/20px;overflow:hidden;background:#000;
+      box-shadow:inset 0 0 40px rgba(0,0,0,.9),0 0 0 6px #111}
+    #slop-tv #st-player,#slop-tv .st-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    #slop-tv .st-static{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:opacity .5s;pointer-events:none}
+    #slop-tv .st-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+    #slop-tv .st-osd{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none;
+      font-size:clamp(16px,3vw,24px);color:var(--lime);text-shadow:2px 2px 0 #000;transition:opacity .4s}
+    #slop-tv .st-rec{color:#ff3b3b;animation:st-blink 1s steps(1) infinite}
+    @keyframes st-blink{50%{opacity:0}}
+    #slop-tv .st-msg{position:absolute;inset:auto 0 42%;text-align:center;pointer-events:none;font-family:"Anton",Impact,sans-serif;
+      font-size:clamp(26px,6vw,52px);letter-spacing:2px;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke;text-shadow:3px 3px 0 #000;transition:opacity .3s}
+    #slop-tv.is-live .st-static,#slop-tv.is-live .st-msg{opacity:0}
+    #slop-tv.is-live .st-osd{opacity:.0}
+    #slop-tv.is-live .st-scan{opacity:.35}
+    #slop-tv .st-knobs{display:flex;align-items:center;gap:10px;padding:10px 6px 0}
+    #slop-tv .st-knobs i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#666);box-shadow:0 2px 0 #111}
+    #slop-tv .st-knobs b{margin-left:auto;font-family:"Bungee",sans-serif;font-weight:400;font-size:12px;color:#d8b98a;letter-spacing:1px}
+    #slop-tv.is-spinning .st-screen{animation:st-shake .12s infinite}
+    @keyframes st-shake{50%{transform:translate(1px,-1px) skewX(.4deg)}}
+
+    /* reels + lever */
+    #slop-tv .st-machine{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;max-width:560px}
+    #slop-tv .st-reels{position:relative;flex:1;display:flex;gap:10px;padding:12px;border-radius:16px;
+      background:linear-gradient(#c9c9c9,#6d6d6d);box-shadow:inset 0 0 0 3px #000,0 0 22px rgba(31,244,255,.45)}
+    #slop-tv .st-reel{position:relative;flex:1;height:96px;overflow:hidden;border-radius:10px;background:#fff;
+      box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.55),inset 0 -14px 14px -8px rgba(0,0,0,.55),0 0 0 3px #000}
+    #slop-tv .st-strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+    #slop-tv .st-strip span{display:flex;align-items:center;justify-content:center;height:96px;font-size:56px;line-height:1}
+    #slop-tv .st-payline{position:absolute;left:4px;right:4px;top:50%;height:3px;background:rgba(255,0,60,.7);pointer-events:none}
+    #slop-tv.is-win .st-reel{animation:st-win .25s 4 alternate}
+    @keyframes st-win{to{box-shadow:0 0 0 3px #000,0 0 22px var(--yellow);background:#fffbd0}}
+    #slop-tv .st-lever{position:relative;flex:0 0 52px;height:150px;border:0;background:none;padding:0}
+    #slop-tv .st-rod{position:absolute;left:50%;bottom:22px;width:10px;height:110px;margin-left:-5px;border-radius:5px;
+      background:linear-gradient(90deg,#888,#eee,#888);transform-origin:bottom;transition:transform .25s ease-in}
+    #slop-tv .st-ball{position:absolute;top:-22px;left:-13px;width:36px;height:36px;border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#ff9ae9,var(--pink) 45%,#7a005f);box-shadow:0 0 14px rgba(255,43,214,.8)}
+    #slop-tv .st-base{position:absolute;bottom:0;left:2px;right:2px;height:30px;border-radius:8px;background:linear-gradient(#444,#111);box-shadow:inset 0 2px 0 #777}
+    #slop-tv .st-lever.is-pulled .st-rod{transform:scaleY(-.55)}
+    #slop-tv .st-lever:hover .st-ball{filter:brightness(1.15)}
+
+    /* result */
+    #slop-tv .st-result{text-align:center;margin-top:16px;min-height:120px}
+    #slop-tv .st-win{font-family:"Anton",Impact,sans-serif;font-size:clamp(30px,7vw,58px);line-height:1.05;letter-spacing:1px;color:#fff;
+      -webkit-text-stroke:2px #000;paint-order:stroke;text-shadow:4px 4px 0 var(--pink),-2px -2px 0 var(--cyan);text-transform:uppercase}
+    #slop-tv.is-win .st-win{animation:st-pop .5s cubic-bezier(.3,1.8,.5,1)}
+    @keyframes st-pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+    #slop-tv .st-now{margin-top:8px;font-size:clamp(19px,3.4vw,26px);color:var(--cyan);word-break:break-word}
+    #slop-tv .st-label{color:var(--yellow)}
+    #slop-tv .st-caption{margin-top:6px;font-family:"Comic Neue","Comic Sans MS",cursive;font-weight:700;font-size:16px;color:var(--lime)}
+
+    /* buttons */
+    #slop-tv .st-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+    #slop-tv .st-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:3px solid #000;border-radius:10px;
+      background:var(--yellow);color:#000;font-family:"Bungee",sans-serif;font-size:14px;letter-spacing:.5px;text-decoration:none;
+      box-shadow:4px 4px 0 #000;transition:transform .08s,box-shadow .08s}
+    #slop-tv .st-btn:hover{color:#000;background:var(--lime)}
+    #slop-tv .st-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+    #slop-tv .st-spin{background:var(--pink);color:#fff}
+    #slop-tv .st-spin:hover{background:#ff5fe1;color:#fff}
+    #slop-tv .st-btn[disabled]{opacity:.55;cursor:wait}
+
+    /* stats */
+    #slop-tv .st-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+    #slop-tv .st-stats>div{background:rgba(0,0,0,.6);border:2px solid var(--cyan);border-radius:8px;padding:6px 8px;text-align:center}
+    #slop-tv .st-stats b{display:block;font-weight:400;font-size:14px;color:var(--cyan);letter-spacing:1px}
+    #slop-tv .st-stats span{font-size:26px;color:#fff}
+    #slop-tv .st-rot{display:flex;flex-direction:column;align-items:center}
+    #slop-tv .st-bar{display:block;width:100%;height:12px;margin:6px 0 2px;border:2px solid #fff;background:#000}
+    #slop-tv .st-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--yellow),#ff3b3b);transition:width .8s}
+    #slop-tv .st-rotpct{font-size:18px!important}
+
+    /* win98 popup */
+    #slop-tv .st-popup{position:absolute;z-index:5;left:50%;top:40%;width:min(320px,88%);transform:translate(-50%,-50%);
+      background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:6px 6px 0 rgba(0,0,0,.5);font-family:Tahoma,Verdana,sans-serif;font-size:13px}
+    #slop-tv .st-popup[hidden]{display:none}
+    #slop-tv .st-pop-bar{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 3px 6px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700}
+    #slop-tv .st-pop-x,#slop-tv .st-pop-ok{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #000 #000 #fff;font-family:Tahoma,sans-serif}
+    #slop-tv .st-pop-x{width:20px;height:18px;padding:0;line-height:12px;font-weight:700}
+    #slop-tv .st-pop-body{display:flex;gap:12px;align-items:center;padding:14px}
+    #slop-tv .st-pop-icon{font-size:34px}
+    #slop-tv .st-pop-text{margin:0;line-height:1.35}
+    #slop-tv .st-pop-btns{display:flex;justify-content:center;gap:10px;padding:0 0 12px}
+    #slop-tv .st-pop-ok{min-width:84px;padding:4px 8px;font-size:13px}
+
+    #slop-tv .st-foot{margin:18px 0 0;text-align:center;font-size:16px;color:rgba(255,255,255,.6)}
+    #slop-tv .st-foot a:hover{color:var(--pink)}
+
+    /* confetti */
+    #slop-tv .st-boom{position:absolute;z-index:4;font-size:30px;pointer-events:none;animation:st-fall 1.6s ease-in forwards}
+    @keyframes st-fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.2}}
+
+    @media (max-width:600px){
+      #slop-tv{padding:16px 12px 14px;border-radius:12px}
+      #slop-tv .st-ticker{margin:12px -12px}
+      #slop-tv .st-bezel{padding:10px 10px 8px;border-radius:16px}
+      #slop-tv .st-reel,#slop-tv .st-strip span{height:72px}
+      #slop-tv .st-strip span{font-size:42px}
+      #slop-tv .st-lever{flex-basis:40px;height:120px}
+      #slop-tv .st-rod{height:84px}
+      #slop-tv .st-stats{grid-template-columns:repeat(2,1fr)}
+      #slop-tv .st-btn{font-size:12px;padding:9px 11px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      #slop-tv *{animation-duration:.01s!important;animation-iteration-count:1!important}
+    }
+    </style>
+
+    <script>
+    (function(){
+      var PLAYLIST = "PL-JJgng9W8DOp0KdbOis1gfSk8dhrUWb5";
+      var DEFAULT_TOTAL = 514; // videos in the playlist (it self-corrects when it can)
+
+      var root = document.getElementById("slop-tv");
+      if (!root) return;
+      var $ = function(s){ return root.querySelector(s); };
+      var store = {
+        get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+        set: function(k,v){ try { localStorage.setItem(k, v); } catch(e){} }
+      };
+
+      var SYMBOLS = ["🗿","💀","🤖","🍝","🔥","🧠","🐸","🤌","📺","🍌","🫠","✨","🦴","🚽"];
+      var WINS = {
+        "🗿":"BASED SLOP", "💀":"I'M DEAD 💀", "🤖":"100% SYNTHETIC", "🍝":"MAMMA MIA!!", "🔥":"IT'S GIVING FIRE",
+        "🧠":"BRAINROT BONUS", "🐸":"RARE PEPE DROP", "🤌":"CHEF'S KISS", "📺":"PRIME TIME SLOP", "🍌":"BANANARAMA",
+        "🫠":"MELTING RN", "✨":"SHINY SLOP", "🦴":"BONE APPÉTIT", "🚽":"STRAIGHT FROM THE SOURCE"
+      };
+      var NEAR = ["CLOSE ENOUGH. SLOP SERVED ANYWAY", "TECHNICALLY A WIN", "THE HOUSE ALWAYS SLOPS", "NO WIN, ONLY SLOP"];
+      var CAPTIONS = [
+        "certified fresh slop™ — no humans were harmed (or involved)",
+        "this one goes hard (citation needed)",
+        "your feed called. it wants this back.",
+        "made with love. and GPUs. mostly GPUs.",
+        "if you watch it twice it becomes art",
+        "nutritional value: none. vibes: immaculate.",
+        "sir this is a slop house",
+        "rendered at 3am by a machine that never sleeps",
+        "pov: the algorithm finally gets you",
+        "this is fine 🔥🐶🔥",
+        "doctors hate this one weird video",
+        "not a bug, a feature",
+        "peak content. the peak is very low.",
+        "do not adjust your set. it's supposed to look like that."
+      ];
+      var TICKER = ["NOW SERVING PREMIUM SLOP","NO HUMANS WERE HARMED","SLOP RESPONSIBLY","100% ARTIFICIAL · 0% INGREDIENTS",
+        "STAY HYDRATED · STAY SLOPPED","THE ALGORITHM IS WATCHING YOU WATCH","PULL THE LEVER, KRONK","NEW SLOP EVERY PULL",
+        "WARNING: MAY CAUSE BRAINROT","GIAN FRANCO MORINI PRESENTS"];
+      var POPUPS = [
+        "You have consumed {n} slops. Continue?",
+        "Windows has detected excessive vibes. Keep going?",
+        "slop.exe wants to show you more slop. Allow?",
+        "Are you sure you're not the AI? Continue anyway?"
+      ];
+      var pick = function(a){ return a[Math.floor(Math.random()*a.length)]; };
+      var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+
+      // decorations
+      root.querySelectorAll(".st-bulbs").forEach(function(b){ for (var i=0;i<22;i++) b.appendChild(document.createElement("i")); });
+      var t = TICKER.map(function(s){ return "★ " + s + " "; }).join("") + " ";
+      $(".st-ticker-track").textContent = t + t;
+
+      // ── static noise ──
+      var cv = $(".st-static"), cx = cv.getContext("2d"), noiseOn = true, img = cx.createImageData(160, 90);
+      (function noise(){
+        if (noiseOn) {
+          var d = img.data;
+          for (var i=0;i<d.length;i+=4){ var v = Math.random()*255|0; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+          cx.putImageData(img, 0, 0);
+        }
+        requestAnimationFrame(noise);
+      })();
+
+      // ── sound (only after a click) ──
+      var ac = null, muted = store.get("slop_muted") === "1";
+      var muteBtn = $(".st-mute");
+      function paintMute(){ muteBtn.textContent = muted ? "🔇" : "🔊"; muteBtn.setAttribute("aria-pressed", muted); muteBtn.setAttribute("aria-label", muted ? "Unmute sound effects" : "Mute sound effects"); }
+      paintMute();
+      muteBtn.addEventListener("click", function(){ muted = !muted; store.set("slop_muted", muted ? "1" : "0"); paintMute(); });
+      function beep(freq, dur, type, when){
+        if (muted || !ac) return;
+        var o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + (when||0);
+        o.type = type || "square"; o.frequency.value = freq;
+        g.gain.setValueAtTime(.06, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+        o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur);
+      }
+
+      // ── reels ──
+      var reels = Array.prototype.slice.call(root.querySelectorAll(".st-strip"));
+      function cellH(){ return reels[0].parentNode.clientHeight; }
+      function setStrip(strip, list){ strip.innerHTML = list.map(function(s){ return "<span>"+s+"</span>"; }).join(""); }
+      reels.forEach(function(s){ setStrip(s, [pick(SYMBOLS)]); });
+      function spinReels(finals, sound){
+        var h = cellH();
+        return Promise.all(reels.map(function(strip, i){
+          var current = strip.lastElementChild ? strip.lastElementChild.textContent : pick(SYMBOLS);
+          var list = [current];
+          var n = 18 + i*7;
+          for (var k=0;k<n;k++) list.push(pick(SYMBOLS));
+          list.push(finals[i]);
+          strip.style.transition = "none";
+          strip.style.transform = "translateY(0)";
+          setStrip(strip, list);
+          strip.offsetHeight; // reflow
+          var dur = 1.1 + i*.45;
+          strip.style.transition = "transform " + dur + "s cubic-bezier(.15,.7,.25,1.04)";
+          strip.style.transform = "translateY(" + (-(list.length-1)*h) + "px)";
+          if (sound) for (var tk=0; tk<dur*9; tk++) beep(380 + Math.random()*260, .03, "square", tk/9 * (tk/(dur*9)*.6+.4));
+          return sleep(dur*1000 + 60).then(function(){
+            setStrip(strip, [finals[i]]); strip.style.transition = "none"; strip.style.transform = "translateY(0)";
+            if (sound) beep(220, .09, "triangle");
+          });
+        }));
+      }
+
+      // ── YouTube player ──
+      var player = null, ready = false, readyWaiters = [], total = parseInt(store.get("slop_total"), 10) || DEFAULT_TOTAL;
+      var lastIndex = -1, current = null, errors = 0, apiFailed = false;
+      function onReady(){ ready = true; readyWaiters.splice(0).forEach(function(f){ f(); }); }
+      function whenReady(ms){ return new Promise(function(res, rej){ if (ready) return res(); readyWaiters.push(res); setTimeout(function(){ ready ? res() : rej(new Error("timeout")); }, ms); }); }
+
+      function makePlayer(){
+        player = new YT.Player("st-player", {
+          host: "https://www.youtube-nocookie.com",
+          width: "100%", height: "100%",
+          playerVars: { playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3 },
+          events: {
+            onReady: onReady,
+            onError: function(){
+              errors++;
+              if (errors <= 3) { setMsg("SIGNAL LOST"); root.classList.remove("is-live"); setTimeout(function(){ spin(false); }, 1200); }
+            }
+          }
+        });
+      }
+      if (window.YT && window.YT.Player) makePlayer();
+      else {
+        var prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function(){ if (prev) try { prev(); } catch(e){} makePlayer(); };
+        var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true;
+        s.onerror = function(){ apiFailed = true; };
+        document.head.appendChild(s);
+      }
+
+      function randomIndex(){
+        var i, tries = 0;
+        do { i = Math.floor(Math.random()*total); } while (i === lastIndex && total > 1 && ++tries < 10);
+        return i;
+      }
+      function tune(index, autoplay){
+        var before = (player.getVideoData && player.getVideoData().video_id) || "";
+        var opts = { listType: "playlist", list: PLAYLIST, index: index };
+        if (autoplay) { player.mute(); player.loadPlaylist(opts); } else player.cuePlaylist(opts);
+        return new Promise(function(res){
+          var start = Date.now();
+          (function poll(){
+            var d = player.getVideoData ? player.getVideoData() : {};
+            if ((d && d.video_id && d.video_id !== before) || Date.now() - start > 8000) return res(d || {});
+            setTimeout(poll, 150);
+          })();
+        });
+      }
+      function fallbackEmbed(index){
+        // if the YouTube API is blocked, use a plain embed of the playlist
+        var box = $("#st-player") || $(".st-screen iframe");
+        var f = document.createElement("iframe");
+        f.id = "st-player";
+        f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + PLAYLIST + "&index=" + index + "&playsinline=1&rel=0";
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Slop TV";
+        box.replaceWith(f);
+        return { video_id: "", title: "" };
+      }
+
+      // ── UI ──
+      var spinning = false, count = parseInt(store.get("slop_count"), 10) || 0;
+      function setMsg(s){ $(".st-msg").textContent = s; }
+      function paintStats(){
+        $(".st-count").textContent = count;
+        var rot = Math.min(99, 7 + count*6 + Math.floor(Math.random()*8));
+        $(".st-bar i").style.width = rot + "%";
+        $(".st-rotpct").textContent = rot + "%";
+      }
+      paintStats();
+
+      function confetti(){
+        var em = ["🗿","💀","🔥","✨","🍝","🤖","💸"];
+        for (var i=0;i<22;i++){
+          var e = document.createElement("span"); e.className = "st-boom"; e.textContent = pick(em);
+          e.style.left = (Math.random()*100) + "%"; e.style.top = (-10 - Math.random()*20) + "%";
+          e.style.setProperty("--dx", (Math.random()*160 - 80) + "px"); e.style.setProperty("--rot", (Math.random()*720 - 360) + "deg");
+          e.style.animationDelay = (Math.random()*.4) + "s";
+          root.appendChild(e); setTimeout(e.remove.bind(e), 2200);
+        }
+      }
+      function fanfare(){ [523,659,784,1047].forEach(function(f,i){ beep(f, .16, "square", i*.11); }); }
+
+      var spinBtn = $(".st-spin"), lever = $(".st-lever");
+      async function spin(user){
+        if (spinning) return;
+        spinning = true;
+        if (user) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch(e){} }
+        root.classList.add("is-spinning"); root.classList.remove("is-live", "is-win");
+        noiseOn = true; setMsg(pick(["TUNING…","SEARCHING FOR SLOP…","CONTACTING THE ALGORITHM…","DOWNLOADING VIBES…"]));
+        spinBtn.disabled = true; lever.classList.add("is-pulled"); setTimeout(function(){ lever.classList.remove("is-pulled"); }, 380);
+        $(".st-win").textContent = "SPINNING…"; $(".st-vtitle").textContent = "…"; $(".st-caption").textContent = "";
+
+        var index = randomIndex(); lastIndex = index;
+        var tuned = whenReady(apiFailed ? 0 : 9000)
+          .then(function(){ return tune(index, user); })
+          .catch(function(){ return fallbackEmbed(index); });
+
+        var win = Math.random() < .65, sym = pick(SYMBOLS), finals;
+        if (win) finals = [sym, sym, sym];
+        else { var other = pick(SYMBOLS.filter(function(x){ return x !== sym; })); finals = Math.random() < .5 ? [sym, sym, other] : [other, sym, sym]; }
+
+        var results = await Promise.all([tuned, spinReels(finals, user), sleep(user ? 1900 : 1500)]);
+        var data = results[0] || {};
+
+        // keep the video count honest when YouTube tells us the full list
+        try { var pl = player && player.getPlaylist && player.getPlaylist(); if (pl && pl.length && pl.length < 200) { total = pl.length; store.set("slop_total", total); } } catch(e){}
+
+        count++; store.set("slop_count", count); paintStats();
+        current = { id: data.video_id || "", title: data.title || "", index: index };
+        var chNum = (player && player.getPlaylistIndex && player.getPlaylistIndex() >= 0) ? player.getPlaylistIndex() + 1 : index + 1;
+        $(".st-ch").textContent = "CH " + String(chNum).padStart(3, "0");
+        $(".st-win").textContent = win ? "JACKPOT!!1! " + WINS[sym] : pick(NEAR);
+        $(".st-vtitle").textContent = current.title || "mystery slop #" + chNum;
+        $(".st-caption").textContent = pick(CAPTIONS);
+        $(".st-yt").href = current.id ? "https://www.youtube.com/watch?v=" + current.id + "&list=" + PLAYLIST : "https://www.youtube.com/playlist?list=" + PLAYLIST;
+        root.classList.add("is-win");
+        if (win) { confetti(); if (user) fanfare(); }
+        else if (user) beep(150, .35, "sawtooth");
+
+        await sleep(350);
+        root.classList.remove("is-spinning"); root.classList.add("is-live"); noiseOn = false;
+        spinBtn.disabled = false; spinning = false; errors = 0;
+        if (user && ready && player.unMute) { try { player.seekTo(0, true); player.unMute(); player.playVideo(); } catch(e){} }
+
+        if (user && count > 1 && count % 5 === 0) showPopup();
+      }
+
+      // popup
+      var pop = $(".st-popup");
+      function showPopup(){ $(".st-pop-text").textContent = pick(POPUPS).replace("{n}", count); pop.hidden = false; }
+      root.querySelectorAll(".st-pop-ok, .st-pop-x").forEach(function(b){ b.addEventListener("click", function(){ pop.hidden = true; }); });
+
+      // share
+      $(".st-share").addEventListener("click", async function(){
+        var url = (current && current.id) ? "https://youtu.be/" + current.id : location.href;
+        var btn = this, old = btn.textContent;
+        try {
+          if (navigator.share) await navigator.share({ title: "Slop TV", text: "look at this slop 🗿", url: url });
+          else { await navigator.clipboard.writeText(url); btn.textContent = "✅ COPIED, SPREAD THE SLOP"; setTimeout(function(){ btn.textContent = old; }, 1800); }
+        } catch(e){}
+      });
+
+      spinBtn.addEventListener("click", function(){ spin(true); });
+      lever.addEventListener("click", function(){ spin(true); });
+      document.addEventListener("keydown", function(e){
+        if (e.code === "Space" && document.activeElement === document.body && root.getBoundingClientRect().top < innerHeight) { e.preventDefault(); spin(true); }
+      });
+
+      spin(false); // a random video on every page load
+    })();
+    </script>
