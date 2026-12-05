@@ -1,0 +1,59 @@
+# Videogame — Templar Protocol
+# The game itself is a single file: assets/games/templar-protocol/index.html
+# (also playable full screen at /assets/games/templar-protocol/).
+# Everything on this page lives in the one Custom HTML section below.
+title: "Videogame: Templar Protocol"
+slug: videogame-templar-protocol
+description: "Templar Protocol — a free 3D browser game by Gian Franco Morini. Hold the ruined abbey against the Reich. Plays on desktop and phone, no download."
+blocks:
+- type: embed
+  html: |
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap" rel="stylesheet">
+    <div id="tp-game">
+      <div class="tp-head">
+        <p class="tp-kicker">Videogame</p>
+        <h2 class="tp-title">Templar Protocol</h2>
+        <p class="tp-sub">A 3D first-person shooter that runs right in your browser. Free, no download, no account. You are a knight of the Order: hold the ruined abbey against the Reich, with two brothers, a gun-hound and a strike drone at your side.</p>
+      </div>
+
+      <div class="tp-frame">
+        <iframe src="/assets/games/templar-protocol/" title="Templar Protocol — playable game" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+      </div>
+
+      <a class="tp-launch" href="/assets/games/templar-protocol/">
+        <span class="tp-cross" aria-hidden="true"></span>
+        <span class="tp-launch-title">Templar Protocol</span>
+        <span class="tp-btn">▶ Play</span>
+      </a>
+
+      <p class="tp-links">
+        <a class="tp-full" href="/assets/games/templar-protocol/">Play full screen ↗</a>
+      </p>
+      <p class="tp-help"><b>Desktop:</b> click Deploy, then WASD to move, mouse to aim and fire, 1/2/3 for weapons, F sword, G grenade, Q drone, P pause.<br><b>Phone:</b> left thumb moves, right thumb looks, hold Fire to shoot. Turn your phone sideways for the best view.</p>
+    </div>
+    <style>
+    #tp-game{max-width:1100px;margin:0 auto;text-align:center}
+    #tp-game .tp-kicker{margin:0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+    #tp-game .tp-title{font-family:'Cinzel',Georgia,serif;font-weight:800;font-size:clamp(30px,6vw,52px);letter-spacing:.08em;margin:.15em 0 .3em}
+    #tp-game .tp-sub{max-width:62ch;margin:0 auto 22px;line-height:1.55}
+    #tp-game .tp-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0c0e11;overflow:hidden}
+    #tp-game .tp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+    #tp-game .tp-launch{display:none}
+    #tp-game .tp-links{margin:16px 0 6px}
+    #tp-game .tp-full{display:inline-block;padding:11px 22px;background:#c4222c;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+    #tp-game .tp-full:hover{filter:brightness(1.12)}
+    #tp-game .tp-help{font-size:13px;line-height:1.6;opacity:.75;max-width:70ch;margin:10px auto 0}
+    /* Phones and tablets: the game needs the whole screen, so show a launch card instead of the small window */
+    @media (pointer:coarse),(max-width:700px){
+      #tp-game .tp-frame{display:none}
+      #tp-game .tp-launch{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:4/3;max-height:70vh;width:100%;text-decoration:none;color:#ece5d6;
+        background:radial-gradient(ellipse at 50% 35%,#a8744a 0,#5d5650 38%,#1c1d20 75%,#0c0e11 100%)}
+      #tp-game .tp-cross{width:44px;height:44px;position:relative}
+      #tp-game .tp-cross::before,#tp-game .tp-cross::after{content:"";position:absolute;background:#c4222c}
+      #tp-game .tp-cross::before{left:17px;top:0;width:10px;height:44px}
+      #tp-game .tp-cross::after{top:13px;left:4px;height:10px;width:36px}
+      #tp-game .tp-launch-title{font-family:'Cinzel',Georgia,serif;font-weight:800;font-size:clamp(26px,8vw,40px);letter-spacing:.1em;text-shadow:0 2px 16px #000}
+      #tp-game .tp-btn{background:#c4222c;color:#ece5d6;font-weight:700;letter-spacing:.25em;text-transform:uppercase;padding:13px 30px;font-size:15px}
+      #tp-game .tp-links{display:none}
+    }
+    </style>
