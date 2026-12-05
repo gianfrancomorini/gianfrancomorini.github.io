@@ -229,7 +229,7 @@ blocks:
     <script>
     (function(){
       var PLAYLIST = "PL-JJgng9W8DOp0KdbOis1gfSk8dhrUWb5";
-      var DEFAULT_TOTAL = 514; // videos in the playlist (it self-corrects when it can)
+      var IDS_URL = "/assets/slop-tv-ids.json"; // full list of video IDs in the playlist
 
       var root = document.getElementById("slop-tv");
       if (!root) return;
@@ -333,8 +333,8 @@ blocks:
       }
 
       // ── YouTube player ──
-      var player = null, ready = false, readyWaiters = [], total = parseInt(store.get("slop_total"), 10) || DEFAULT_TOTAL;
-      var lastIndex = -1, current = null, errors = 0, apiFailed = false;
+      var player = null, ready = false, readyWaiters = [];
+      var current = null, errors = 0, apiFailed = false;
       function onReady(){ ready = true; readyWaiters.splice(0).forEach(function(f){ f(); }); }
       function whenReady(ms){ return new Promise(function(res, rej){ if (ready) return res(); readyWaiters.push(res); setTimeout(function(){ ready ? res() : rej(new Error("timeout")); }, ms); }); }
 
@@ -345,6 +345,7 @@ blocks:
           playerVars: { playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3 },
           events: {
             onReady: onReady,
+            onStateChange: function(e){ if (e.data === 0 && !spinning) spin(false, true); }, // video ended → next slop
             onError: function(){
               errors++;
               if (errors <= 3) { setMsg("SIGNAL LOST"); root.classList.remove("is-live"); setTimeout(function(){ spin(false); }, 1200); }
@@ -361,33 +362,50 @@ blocks:
         document.head.appendChild(s);
       }
 
-      function randomIndex(){
-        var i, tries = 0;
-        do { i = Math.floor(Math.random()*total); } while (i === lastIndex && total > 1 && ++tries < 10);
-        return i;
+      // ── the video list: every ID in the playlist, shuffle-bag so you don't see repeats ──
+      var ids = [];
+      var idsReady = fetch(IDS_URL, { cache: "no-cache" })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ ids = (j.ids || []).filter(Boolean); })
+        .catch(function(){});
+      function liveIds(){ try { return (player && player.getPlaylist && player.getPlaylist()) || []; } catch(e){ return []; } }
+      function allIds(){
+        var seen = {}, out = [];
+        ids.concat(liveIds()).forEach(function(v){ if (v && !seen[v]) { seen[v] = 1; out.push(v); } });
+        return out;
       }
-      function tune(index, autoplay){
-        var before = (player.getVideoData && player.getVideoData().video_id) || "";
-        var opts = { listType: "playlist", list: PLAYLIST, index: index };
-        if (autoplay) { player.mute(); player.loadPlaylist(opts); } else player.cuePlaylist(opts);
+      function nextId(){
+        var list = allIds();
+        if (!list.length) return null;
+        var watched = []; try { watched = JSON.parse(store.get("slop_seen") || "[]"); } catch(e){}
+        var w = {}; watched.forEach(function(v){ w[v] = 1; });
+        var fresh = list.filter(function(v){ return !w[v] && v !== (current && current.id); });
+        if (!fresh.length) { watched = []; fresh = list.filter(function(v){ return v !== (current && current.id); }); if (!fresh.length) fresh = list; }
+        var id = fresh[Math.floor(Math.random()*fresh.length)];
+        watched.push(id); store.set("slop_seen", JSON.stringify(watched));
+        return { id: id, ch: list.indexOf(id) + 1, total: list.length };
+      }
+      function tune(id, autoplay){
+        if (autoplay) { player.mute(); player.loadVideoById(id); } else player.cueVideoById(id);
         return new Promise(function(res){
           var start = Date.now();
           (function poll(){
             var d = player.getVideoData ? player.getVideoData() : {};
-            if ((d && d.video_id && d.video_id !== before) || Date.now() - start > 8000) return res(d || {});
+            if ((d && d.video_id === id && d.title) || Date.now() - start > 6000) return res(d || {});
             setTimeout(poll, 150);
           })();
         });
       }
-      function fallbackEmbed(index){
-        // if the YouTube API is blocked, use a plain embed of the playlist
+      function fallbackEmbed(pickd){
+        // if the YouTube API is blocked, use a plain embed
         var box = $("#st-player") || $(".st-screen iframe");
         var f = document.createElement("iframe");
         f.id = "st-player";
-        f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + PLAYLIST + "&index=" + index + "&playsinline=1&rel=0";
+        f.src = pickd ? "https://www.youtube-nocookie.com/embed/" + pickd.id + "?playsinline=1&rel=0"
+                      : "https://www.youtube-nocookie.com/embed/videoseries?list=" + PLAYLIST + "&playsinline=1&rel=0";
         f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Slop TV";
         box.replaceWith(f);
-        return { video_id: "", title: "" };
+        return { video_id: pickd ? pickd.id : "", title: "" };
       }
 
       // ── UI ──
@@ -414,7 +432,7 @@ blocks:
       function fanfare(){ [523,659,784,1047].forEach(function(f,i){ beep(f, .16, "square", i*.11); }); }
 
       var spinBtn = $(".st-spin"), lever = $(".st-lever");
-      async function spin(user){
+      async function spin(user, autoNext){
         if (spinning) return;
         spinning = true;
         if (user) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch(e){} }
@@ -423,10 +441,10 @@ blocks:
         spinBtn.disabled = true; lever.classList.add("is-pulled"); setTimeout(function(){ lever.classList.remove("is-pulled"); }, 380);
         $(".st-win").textContent = "SPINNING…"; $(".st-vtitle").textContent = "…"; $(".st-caption").textContent = "";
 
-        var index = randomIndex(); lastIndex = index;
-        var tuned = whenReady(apiFailed ? 0 : 9000)
-          .then(function(){ return tune(index, user); })
-          .catch(function(){ return fallbackEmbed(index); });
+        var play = user || autoNext, pickd = null;
+        var tuned = Promise.all([idsReady, whenReady(apiFailed ? 0 : 9000)])
+          .then(function(){ pickd = nextId(); if (!pickd) throw new Error("no ids"); return tune(pickd.id, play); })
+          .catch(function(){ if (!pickd && ids.length) pickd = nextId(); return fallbackEmbed(pickd); });
 
         var win = Math.random() < .65, sym = pick(SYMBOLS), finals;
         if (win) finals = [sym, sym, sym];
@@ -435,15 +453,13 @@ blocks:
         var results = await Promise.all([tuned, spinReels(finals, user), sleep(user ? 1900 : 1500)]);
         var data = results[0] || {};
 
-        // keep the video count honest when YouTube tells us the full list
-        try { var pl = player && player.getPlaylist && player.getPlaylist(); if (pl && pl.length && pl.length < 200) { total = pl.length; store.set("slop_total", total); } } catch(e){}
 
         count++; store.set("slop_count", count); paintStats();
-        current = { id: data.video_id || "", title: data.title || "", index: index };
-        var chNum = (player && player.getPlaylistIndex && player.getPlaylistIndex() >= 0) ? player.getPlaylistIndex() + 1 : index + 1;
-        $(".st-ch").textContent = "CH " + String(chNum).padStart(3, "0");
+        current = { id: data.video_id || (pickd && pickd.id) || "", title: data.title || "" };
+        var chNum = pickd ? pickd.ch : 0;
+        $(".st-ch").textContent = "CH " + (chNum ? String(chNum).padStart(3, "0") : "??");
         $(".st-win").textContent = win ? "JACKPOT!!1! " + WINS[sym] : pick(NEAR);
-        $(".st-vtitle").textContent = current.title || "mystery slop #" + chNum;
+        $(".st-vtitle").textContent = current.title || "mystery slop" + (chNum ? " #" + chNum : "");
         $(".st-caption").textContent = pick(CAPTIONS);
         $(".st-yt").href = current.id ? "https://www.youtube.com/watch?v=" + current.id + "&list=" + PLAYLIST : "https://www.youtube.com/playlist?list=" + PLAYLIST;
         root.classList.add("is-win");
@@ -453,7 +469,7 @@ blocks:
         await sleep(350);
         root.classList.remove("is-spinning"); root.classList.add("is-live"); noiseOn = false;
         spinBtn.disabled = false; spinning = false; errors = 0;
-        if (user && ready && player.unMute) { try { player.seekTo(0, true); player.unMute(); player.playVideo(); } catch(e){} }
+        if (play && ready && player.unMute) { try { player.seekTo(0, true); player.unMute(); player.playVideo(); } catch(e){} }
 
         if (user && count > 1 && count % 5 === 0) showPopup();
       }
